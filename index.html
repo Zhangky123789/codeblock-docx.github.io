@@ -50,7 +50,15 @@
     .c { color:#7c8797; font-style:italic; }
     .f { color:#ffcb6b; }
   </style>
-<style id="__dm_no_drag_style__">* { -webkit-user-drag: none !important; }</style><style id="__dm_bindable_badge_style__">[data-sp-bindable="database"]{outline:1px dashed #0088ff;outline-offset:2px;border-radius:4px;}[data-sp-bindable="database"] *{pointer-events:none !important;transition:none !important;animation:none !important;}[data-sp-bindable="database"]{transition:none !important;animation:none !important;}</style></head>
+<style id="__dm_no_drag_style__">* { -webkit-user-drag: none !important; }</style>
+<script data-page-node-id="iframe-detect">
+if (window.self !== window.top) document.documentElement.classList.add('in-iframe');
+</script>
+<style data-page-node-id="iframe-ctxmenu">
+html.in-iframe body { padding-top: 0 !important; }
+html.in-iframe header.header { position: sticky !important; top: 0; z-index: 60; }
+</style>
+<style id="__dm_bindable_badge_style__">[data-sp-bindable="database"]{outline:1px dashed #0088ff;outline-offset:2px;border-radius:4px;}[data-sp-bindable="database"] *{pointer-events:none !important;transition:none !important;animation:none !important;}[data-sp-bindable="database"]{transition:none !important;animation:none !important;}</style></head>
 <body data-page-node-id="zBweykE3J5ENY8LePwIGli" style="position: relative;">
 
   <header class="header" data-page-node-id="UcmO2EP5Ujuxcej7ZEVQ1U">
@@ -66,7 +74,6 @@
       <li data-page-node-id="GhqhO6nELh2flN8fXS82Es" class=""><a href="#sec-files" data-page-node-id="F1yW34A04CAXzjyJ1YCsj6">文件与命名</a></li>
       <li data-page-node-id="ZxqneM1IVPgDgXC7LCTd4b" class=""><a href="#sec-advanced" data-page-node-id="CX61632g2qTJFPeoBYCSaK">进阶 API</a></li>
       <li data-page-node-id="X9R7DAiATy2O4gEYHdvSGU" class=""><a href="#sec-execute" data-page-node-id="DdfcgdJqWYJQ9cnrQYpRvU">execute 命令</a></li>
-      <li data-page-node-id="Qk2Np8XvR7m4Lb1Tz5cW9E" class=""><a href="#sec-newapi" data-page-node-id="Hj8Zt4RwP2vN6cXq3LbA7D">新加 API</a></li>
       <li data-page-node-id="Vf5M3rLcX9pQ2kD8sN7hB4" class=""><a href="#sec-cmdeditor" data-page-node-id="Tz6WbN4vQ8rE1mJ5fKcL3G">编辑器命令</a></li>
       <li data-page-node-id="3awvwYDFHbHej3LcIb16Oz"><a href="index.html" data-page-node-id="vBsYzbofSHhCpANsxMSQGB">← 回官网</a></li>
       </ul>
@@ -265,6 +272,19 @@ ctx.<span class="f" data-page-node-id="DAUoz4OfWZnTLzykEeflS0">stopAudio</span>(
       <div class="note" data-page-node-id="Ri8AFiBzCMCFXeEnMIDAhW">
         并发上限为每方块 <strong data-page-node-id="P3DfqSEiC637d8Isy0DbOt">8</strong> 条音频线路（防止资源耗尽），超出的播放请求会被丢弃。文件不存在时会回退一声竖琴提示音。
       </div>
+
+      <h3 class="api-h" data-page-node-id="Orch1xYzAbCdEfGh0IjKl1">编曲（循环音乐）<span class="tag tag--ok" data-page-node-id="Orch2xYzAbCdEfGh0IjKl2">已实现</span></h3>
+      <p class="doc-p" data-page-node-id="Orch3xYzAbCdEfGh0IjKl3">除了单次播放音频文件，还能播放一段预先编排好的循环音乐，适合做背景音或场景音效。</p>
+      <table class="api-table" data-page-node-id="Orch4xYzAbCdEfGh0IjKl4">
+        <thead data-page-node-id="Orch5xYzAbCdEfGh0IjKl5"><tr data-page-node-id="Orch6xYzAbCdEfGh0IjKl6"><th style="width:46%" data-page-node-id="Orch7xYzAbCdEfGh0IjKl7">方法</th><th data-page-node-id="Orch8xYzAbCdEfGh0IjKl8">用途</th></tr></thead>
+        <tbody data-page-node-id="Orch9xYzAbCdEfGh0IjKl9">
+          <tr data-page-node-id="Orch0yzAbCdEfGh0IjKl0"><td data-page-node-id="Orch1yzAbCdEfGh0IjKl1"><code data-page-node-id="Orch2yzAbCdEfGh0IjKl2">void playOrchestration(name)</code></td><td data-page-node-id="Orch3yzAbCdEfGh0IjKl3">播放指定名称的编曲（循环音乐）。</td></tr>
+          <tr data-page-node-id="Orch4yzAbCdEfGh0IjKl4"><td data-page-node-id="Orch5yzAbCdEfGh0IjKl5"><code data-page-node-id="Orch6yzAbCdEfGh0IjKl6">void stopOrchestration()</code></td><td data-page-node-id="Orch7yzAbCdEfGh0IjKl7">停止当前正在播放的编曲。</td></tr>
+        </tbody>
+      </table>
+      <pre class="code" data-page-node-id="Orch8yzAbCdEfGh0IjKl8"><code data-page-node-id="Orch9yzAbCdEfGh0IjKl9">ctx.<span class="f" data-page-node-id="Orch0zyzAbCdEfGh0IjKl0">playOrchestration</span>(<span class="s" data-page-node-id="Orch1zyzAbCdEfGh0IjKl1">"forest_ambient"</span>);
+<span class="c" data-page-node-id="Orch2zyzAbCdEfGh0IjKl2">// ... 需要停时</span>
+ctx.<span class="f" data-page-node-id="Orch3zyzAbCdEfGh0IjKl3">stopOrchestration</span>();</code></pre>
     </div>
   </article>
 
@@ -527,6 +547,96 @@ ctx.<span class="f" data-page-node-id="DAUoz4OfWZnTLzykEeflS0">stopAudio</span>(
         }
     }
 }</code></pre>
+      <h3 class="api-h" data-page-node-id="NwBus1aB2cD3eF4g5H6i7J">通信总线（方块间互发信号）<span class="tag tag--ok" data-page-node-id="NwBus2aB2cD3eF4g5H6i7J">已实现</span></h3>
+      <p class="doc-p" data-page-node-id="NwBus3aB2cD3eF4g5H6i7J">给同一名玩家的多个代码方块之间建立一条"频道"，一个方块往频道里塞值，另一个方块读出来。跨方块、跨 tick 持久，适合做多方块联动。</p>
+      <table class="api-table" data-page-node-id="NwBus4aB2cD3eF4g5H6i7J">
+        <thead data-page-node-id="NwBus5aB2cD3eF4g5H6i7J"><tr data-page-node-id="NwBus6aB2cD3eF4g5H6i7J"><th style="width:46%" data-page-node-id="NwBus7aB2cD3eF4g5H6i7J">方法</th><th data-page-node-id="NwBus8aB2cD3eF4g5H6i7J">用途</th></tr></thead>
+        <tbody data-page-node-id="NwBus9aB2cD3eF4g5H6i7J">
+          <tr data-page-node-id="NwBus0bB2cD3eF4g5H6i7J"><td data-page-node-id="NwBus1bB2cD3eF4g5H6i7J"><code data-page-node-id="NwBus2bB2cD3eF4g5H6i7J">void busSend(channel, value)</code></td><td data-page-node-id="NwBus3bB2cD3eF4g5H6i7J">往频道发一个整数值。</td></tr>
+          <tr data-page-node-id="NwBus4bB2cD3eF4g5H6i7J"><td data-page-node-id="NwBus5bB2cD3eF4g5H6i7J"><code data-page-node-id="NwBus6bB2cD3eF4g5H6i7J">int busReceive(channel)</code></td><td data-page-node-id="NwBus7bB2cD3eF4g5H6i7J">读频道里最新的整数值，没有则返回 0。</td></tr>
+          <tr data-page-node-id="NwBus8bB2cD3eF4g5H6i7J"><td data-page-node-id="NwBus9bB2cD3eF4g5H6i7J"><code data-page-node-id="NwBus0cB2cD3eF4g5H6i7J">void busSendString(channel, value)</code></td><td data-page-node-id="NwBus1cB2cD3eF4g5H6i7J">往频道发一个字符串值。</td></tr>
+          <tr data-page-node-id="NwBus2cB2cD3eF4g5H6i7J"><td data-page-node-id="NwBus3cB2cD3eF4g5H6i7J"><code data-page-node-id="NwBus4cB2cD3eF4g5H6i7J">String busReceiveString(channel)</code></td><td data-page-node-id="NwBus5cB2cD3eF4g5H6i7J">读频道里最新的字符串，没有则返回空串。</td></tr>
+        </tbody>
+      </table>
+      <div class="note" data-page-node-id="NwBus6cB2cD3eF4g5H6i7J">
+        <strong data-page-node-id="NwBus7cB2cD3eF4g5H6i7J">用法：</strong>发射端方块 <code class="inl" data-page-node-id="NwBus8cB2cD3eF4g5H6i7J">busSend("alarm", 1)</code>，接收端方块 <code class="inl" data-page-node-id="NwBus9cB2cD3eF4g5H6i7J">if (busReceive("alarm") == 1)</code> 触发动作。频道名支持中文。
+      </div>
+
+      <h3 class="api-h" data-page-node-id="NwWin1dB2cD3eF4g5H6i7J">第二窗口（独立显示面板）<span class="tag tag--ok" data-page-node-id="NwWin2dB2cD3eF4g5H6i7J">已实现</span></h3>
+      <p class="doc-p" data-page-node-id="NwWin3dB2cD3eF4g5H6i7J">在游戏内弹出一个可独立控制的小窗口，用来显示文本、图片、视频，或作为第二输出面。单参版本作用于内置单例，多参版本可创建多个窗口。</p>
+      <table class="api-table" data-page-node-id="NwWin4dB2cD3eF4g5H6i7J">
+        <thead data-page-node-id="NwWin5dB2cD3eF4g5H6i7J"><tr data-page-node-id="NwWin6dB2cD3eF4g5H6i7J"><th style="width:46%" data-page-node-id="NwWin7dB2cD3eF4g5H6i7J">方法</th><th data-page-node-id="NwWin8dB2cD3eF4g5H6i7J">用途</th></tr></thead>
+        <tbody data-page-node-id="NwWin9dB2cD3eF4g5H6i7J">
+          <tr data-page-node-id="NwWin0eB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin1eB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin2eB2cD3eF4g5H6i7J">void createSecondWindow(id, x, y, w, h)</code></td><td data-page-node-id="NwWin3eB2cD3eF4g5H6i7J">创建一个新窗口，指定初始位置与尺寸。</td></tr>
+          <tr data-page-node-id="NwWin4eB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin5eB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin6eB2cD3eF4g5H6i7J">void resizeSecondWindow(id, w, h)</code></td><td data-page-node-id="NwWin7eB2cD3eF4g5H6i7J">调整窗口尺寸。</td></tr>
+          <tr data-page-node-id="NwWin8eB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin9eB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin0fB2cD3eF4g5H6i7J">void moveSecondWindow(id, x, y)</code> / <code data-page-node-id="NwWin1fB2cD3eF4g5H6i7J">moveSecondWindowBy(id, dx, dy)</code></td><td data-page-node-id="NwWin2fB2cD3eF4g5H6i7J">移动窗口到坐标 / 相对移动。</td></tr>
+          <tr data-page-node-id="NwWin3fB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin4fB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin5fB2cD3eF4g5H6i7J">void toggleSecondWindowFullscreen(id)</code></td><td data-page-node-id="NwWin6fB2cD3eF4g5H6i7J">切换窗口全屏/还原。</td></tr>
+          <tr data-page-node-id="NwWin7fB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin8fB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin9fB2cD3eF4g5H6i7J">void setSecondWindowColor(id, color)</code></td><td data-page-node-id="NwWin0gB2cD3eF4g5H6i7J">设置窗口背景色。</td></tr>
+          <tr data-page-node-id="NwWin1gB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin2gB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin3gB2cD3eF4g5H6i7J">void setSecondWindowText(id, text)</code> / <code data-page-node-id="NwWin4gB2cD3eF4g5H6i7J">setSecondWindowTextEx(id, text, color)</code></td><td data-page-node-id="NwWin5gB2cD3eF4g5H6i7J">设置窗口正文，Ex 版可指定文字颜色。</td></tr>
+          <tr data-page-node-id="NwWin6gB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin7gB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin8gB2cD3eF4g5H6i7J">void setSecondWindowTextPos(id, x, y)</code></td><td data-page-node-id="NwWin9gB2cD3eF4g5H6i7J">设置窗口内文字的显示位置。</td></tr>
+          <tr data-page-node-id="NwWin0hB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin1hB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin2hB2cD3eF4g5H6i7J">void setSecondWindowTitle(id, title)</code></td><td data-page-node-id="NwWin3hB2cD3eF4g5H6i7J">设置窗口标题栏文字。</td></tr>
+          <tr data-page-node-id="NwWin4hB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin5hB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin6hB2cD3eF4g5H6i7J">void setSecondWindowSource(id, source)</code> / <code data-page-node-id="NwWin7hB2cD3eF4g5H6i7J">setSecondWindowSource(id, source, frameInterval)</code></td><td data-page-node-id="NwWin8hB2cD3eF4g5H6i7J">设置窗口内容源（图片/视频路径），frameInterval 控制刷新帧间隔。</td></tr>
+          <tr data-page-node-id="NwWin9hB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin0iB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin1iB2cD3eF4g5H6i7J">void closeSecondWindow(id)</code></td><td data-page-node-id="NwWin2iB2cD3eF4g5H6i7J">关闭并销毁窗口。</td></tr>
+          <tr data-page-node-id="NwWin3iB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin4iB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin5iB2cD3eF4g5H6i7J">boolean hasSecondWindow(id)</code></td><td data-page-node-id="NwWin6iB2cD3eF4g5H6i7J">窗口是否还存在。</td></tr>
+          <tr data-page-node-id="NwWin7iB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin8iB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin9iB2cD3eF4g5H6i7J">void clearSecondWindow(id)</code></td><td data-page-node-id="NwWin0jB2cD3eF4g5H6i7J">清空窗口内容（不关闭）。</td></tr>
+          <tr data-page-node-id="NwWin1jB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin2jB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin3jB2cD3eF4g5H6i7J">void scaleSecondWindow(id, scale)</code></td><td data-page-node-id="NwWin4jB2cD3eF4g5H6i7J">缩放窗口。</td></tr>
+          <tr data-page-node-id="NwWin5jB2cD3eF4g5H6i7J"><td data-page-node-id="NwWin6jB2cD3eF4g5H6i7J"><code data-page-node-id="NwWin7jB2cD3eF4g5H6i7J">void setSecondWindowPresetEnabled(enabled)</code></td><td data-page-node-id="NwWin8jB2cD3eF4g5H6i7J">开关内置预设窗口的启用。</td></tr>
+        </tbody>
+      </table>
+      <div class="note" data-page-node-id="NwWin9jB2cD3eF4g5H6i7J">
+        <strong data-page-node-id="NwWin0kB2cD3eF4g5H6i7J">单参便捷版：</strong><code class="inl" data-page-node-id="NwWin1kB2cD3eF4g5H6i7J">setSecondWindowText(text)</code>、<code class="inl" data-page-node-id="NwWin2kB2cD3eF4g5H6i7J">renderSecondWindow()</code>、<code class="inl" data-page-node-id="NwWin3kB2cD3eF4g5H6i7J">setSecondWindowSource(source)</code> 等不带 id 的重载，直接作用于内置单例窗口，写起来更省。
+      </div>
+
+      <h3 class="api-h" data-page-node-id="NwRdr1lB2cD3eF4g5H6i7J">渲染与窗口抑制<span class="tag tag--ok" data-page-node-id="NwRdr2lB2cD3eF4g5H6i7J">已实现</span></h3>
+      <table class="api-table" data-page-node-id="NwRdr3lB2cD3eF4g5H6i7J">
+        <thead data-page-node-id="NwRdr4lB2cD3eF4g5H6i7J"><tr data-page-node-id="NwRdr5lB2cD3eF4g5H6i7J"><th style="width:46%" data-page-node-id="NwRdr6lB2cD3eF4g5H6i7J">方法</th><th data-page-node-id="NwRdr7lB2cD3eF4g5H6i7J">用途</th></tr></thead>
+        <tbody data-page-node-id="NwRdr8lB2cD3eF4g5H6i7J">
+          <tr data-page-node-id="NwRdr9lB2cD3eF4g5H6i7J"><td data-page-node-id="NwRdr0mB2cD3eF4g5H6i7J"><code data-page-node-id="NwRdr1mB2cD3eF4g5H6i7J">void setSuppressMainRender(bool)</code> / <code data-page-node-id="NwRdr2mB2cD3eF4g5H6i7J">boolean isSuppressMainRender()</code></td><td data-page-node-id="NwRdr3mB2cD3eF4g5H6i7J">开关主窗口渲染（关闭后不再绘制主界面）。</td></tr>
+          <tr data-page-node-id="NwRdr4mB2cD3eF4g5H6i7J"><td data-page-node-id="NwRdr5mB2cD3eF4g5H6i7J"><code data-page-node-id="NwRdr6mB2cD3eF4g5H6i7J">void setSuppressWindow(id, bool)</code> / <code data-page-node-id="NwRdr7mB2cD3eF4g5H6i7J">boolean isWindowSuppressed(id)</code></td><td data-page-node-id="NwRdr8mB2cD3eF4g5H6i7J">开关指定窗口的渲染。</td></tr>
+          <tr data-page-node-id="NwRdr9mB2cD3eF4g5H6i7J"><td data-page-node-id="NwRdr0nB2cD3eF4g5H6i7J"><code data-page-node-id="NwRdr1nB2cD3eF4g5H6i7J">void setF3MainSuppressed(bool)</code></td><td data-page-node-id="NwRdr2nB2cD3eF4g5H6i7J">开关主界面 F3 调试信息的显示。</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="api-h" data-page-node-id="NwRgn3pB2cD3eF4g5H6i7J">窗口区域与特效<span class="tag tag--ok" data-page-node-id="NwRgn4pB2cD3eF4g5H6i7J">已实现</span></h3>
+      <p class="doc-p" data-page-node-id="NwRgn5pB2cD3eF4g5H6i7J">对窗口的显示区域做精细控制：裁剪、特效、屏幕映射、画面贴图等。</p>
+      <table class="api-table" data-page-node-id="NwRgn6pB2cD3eF4g5H6i7J">
+        <thead data-page-node-id="NwRgn7pB2cD3eF4g5H6i7J"><tr data-page-node-id="NwRgn8pB2cD3eF4g5H6i7J"><th style="width:46%" data-page-node-id="NwRgn9pB2cD3eF4g5H6i7J">方法</th><th data-page-node-id="NwRgn0qB2cD3eF4g5H6i7J">用途</th></tr></thead>
+        <tbody data-page-node-id="NwRgn1qB2cD3eF4g5H6i7J">
+          <tr data-page-node-id="NwRgn2qB2cD3eF4g5H6i7J"><td data-page-node-id="NwRgn3qB2cD3eF4g5H6i7J"><code data-page-node-id="NwRgn4qB2cD3eF4g5H6i7J">void setWindowRegion(id, x, y, w, h)</code></td><td data-page-node-id="NwRgn5qB2cD3eF4g5H6i7J">设置窗口的显示区域（裁剪框）。</td></tr>
+          <tr data-page-node-id="NwRgn6qB2cD3eF4g5H6i7J"><td data-page-node-id="NwRgn7qB2cD3eF4g5H6i7J"><code data-page-node-id="NwRgn8qB2cD3eF4g5H6i7J">void setWindowRegionEffect(id, effect)</code> / <code data-page-node-id="NwRgn9qB2cD3eF4g5H6i7J">setWindowRegionEffectDeg(id, deg)</code></td><td data-page-node-id="NwRgn0rB2cD3eF4g5H6i7J">给显示区域加特效 / 用角度定义特效。</td></tr>
+          <tr data-page-node-id="NwRgn1rB2cD3eF4g5H6i7J"><td data-page-node-id="NwRgn2rB2cD3eF4g5H6i7J"><code data-page-node-id="NwRgn3rB2cD3eF4g5H6i7J">void setWindowCustomScreen(id, screen)</code></td><td data-page-node-id="NwRgn4rB2cD3eF4g5H6i7J">把窗口映射到自定义屏幕。</td></tr>
+          <tr data-page-node-id="NwRgn5rB2cD3eF4g5H6i7J"><td data-page-node-id="NwRgn6rB2cD3eF4g5H6i7J"><code data-page-node-id="NwRgn7rB2cD3eF4g5H6i7J">void setWindowRegionWarp(id, warp)</code></td><td data-page-node-id="NwRgn8rB2cD3eF4g5H6i7J">设置区域形变（warp）。</td></tr>
+          <tr data-page-node-id="NwRgn9rB2cD3eF4g5H6i7J"><td data-page-node-id="NwRgn0sB2cD3eF4g5H6i7J"><code data-page-node-id="NwRgn1sB2cD3eF4g5H6i7J">void setWindowTaskbarGroup(id, group)</code></td><td data-page-node-id="NwRgn2sB2cD3eF4g5H6i7J">把窗口归入某个任务栏分组。</td></tr>
+          <tr data-page-node-id="NwRgn3sB2cD3eF4g5H6i7J"><td data-page-node-id="NwRgn4sB2cD3eF4g5H6i7J"><code data-page-node-id="NwRgn5sB2cD3eF4g5H6i7J">void setWindowRegionLasso(id, lasso)</code></td><td data-page-node-id="NwRgn6sB2cD3eF4g5H6i7J">窗口区域的套索选择形态。</td></tr>
+          <tr data-page-node-id="NwRgn7sB2cD3eF4g5H6i7J"><td data-page-node-id="NwRgn8sB2cD3eF4g5H6i7J"><code data-page-node-id="NwRgn9sB2cD3eF4g5H6i7J">void setWindowPicture(id, path)</code></td><td data-page-node-id="NwRgn0tB2cD3eF4g5H6i7J">窗口贴一张图片。</td></tr>
+          <tr data-page-node-id="NwRgn1tB2cD3eF4g5H6i7J"><td data-page-node-id="NwRgn2tB2cD3eF4g5H6i7J"><code data-page-node-id="NwRgn3tB2cD3eF4g5H6i7J">void setWindowVideo(id, path)</code></td><td data-page-node-id="NwRgn4tB2cD3eF4g5H6i7J">窗口播放一段视频。</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="api-h" data-page-node-id="NwF31uB2cD3eF4g5H6i7J">F3 文本读取<span class="tag tag--ok" data-page-node-id="NwF32uB2cD3eF4g5H6i7J">已实现</span></h3>
+      <table class="api-table" data-page-node-id="NwF33uB2cD3eF4g5H6i7J">
+        <thead data-page-node-id="NwF34uB2cD3eF4g5H6i7J"><tr data-page-node-id="NwF35uB2cD3eF4g5H6i7J"><th style="width:46%" data-page-node-id="NwF36uB2cD3eF4g5H6i7J">方法</th><th data-page-node-id="NwF37uB2cD3eF4g5H6i7J">用途</th></tr></thead>
+        <tbody data-page-node-id="NwF38uB2cD3eF4g5H6i7J">
+          <tr data-page-node-id="NwF39uB2cD3eF4g5H6i7J"><td data-page-node-id="NwF30vB2cD3eF4g5H6i7J"><code data-page-node-id="NwF31vB2cD3eF4g5H6i7J">String getF3Text()</code></td><td data-page-node-id="NwF32vB2cD3eF4g5H6i7J">读取当前 F3 调试文本。</td></tr>
+          <tr data-page-node-id="NwF33vB2cD3eF4g5H6i7J"><td data-page-node-id="NwF34vB2cD3eF4g5H6i7J"><code data-page-node-id="NwF35vB2cD3eF4g5H6i7J">boolean hasF3Content()</code></td><td data-page-node-id="NwF36vB2cD3eF4g5H6i7J">F3 是否有内容。</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="api-h" data-page-node-id="NwEx1wB2cD3eF4g5H6i7J">例：弹窗报警 + 总线联动</h3>
+      <pre class="code" data-page-node-id="NwEx2wB2cD3eF4g5H6i7J"><code data-page-node-id="NwEx3wB2cD3eF4g5H6i7J"><span class="c" data-page-node-id="NwEx4wB2cD3eF4g5H6i7J">// 方块 A：检测到红石信号，往 "alarm" 频道发 1，并弹窗提示</span>
+<span class="k" data-page-node-id="NwEx5wB2cD3eF4g5H6i7J">if</span> (ctx.<span class="f" data-page-node-id="NwEx6wB2cD3eF4g5H6i7J">readInput</span>(<span class="s" data-page-node-id="NwEx7wB2cD3eF4g5H6i7J">0</span>) &gt; <span class="s" data-page-node-id="NwEx8wB2cD3eF4g5H6i7J">0</span>) {
+    ctx.<span class="f" data-page-node-id="NwEx9wB2cD3eF4g5H6i7J">busSend</span>(<span class="s" data-page-node-id="NwEx0xB2cD3eF4g5H6i7J">"alarm"</span>, <span class="s" data-page-node-id="NwEx1xB2cD3eF4g5H6i7J">1</span>);
+    ctx.<span class="f" data-page-node-id="NwEx2xB2cD3eF4g5H6i7J">setSecondWindowText</span>(<span class="s" data-page-node-id="NwEx3xB2cD3eF4g5H6i7J">"警报触发！"</span>);
+    ctx.<span class="f" data-page-node-id="NwEx4xB2cD3eF4g5H6i7J">setSecondWindowTitle</span>(<span class="s" data-page-node-id="NwEx5xB2cD3eF4g5H6i7J">"警报"</span>);
+}
+
+<span class="c" data-page-node-id="NwEx6xB2cD3eF4g5H6i7J">// 方块 B：读频道，触发动作</span>
+<span class="k" data-page-node-id="NwEx7xB2cD3eF4g5H6i7J">if</span> (ctx.<span class="f" data-page-node-id="NwEx8xB2cD3eF4g5H6i7J">busReceive</span>(<span class="s" data-page-node-id="NwEx9xB2cD3eF4g5H6i7J">"alarm"</span>) == <span class="s" data-page-node-id="NwEx0yB2cD3eF4g5H6i7J">1</span>) {
+    ctx.<span class="f" data-page-node-id="NwEx1yB2cD3eF4g5H6i7J">executeCommand</span>(<span class="s" data-page-node-id="NwEx2yB2cD3eF4g5H6i7J">"execute as @a run say 警报已触发！"</span>);
+}</code></pre>
+      <div class="note note--ok" data-page-node-id="NwEx3yB2cD3eF4g5H6i7J">
+        <strong data-page-node-id="NwEx4yB2cD3eF4g5H6i7J">提示：</strong>第二窗口、窗口区域等属于高级功能，编辑器里对应积木在「命令」工作区的高级分类里，也可直接写 Java 调用。
+      </div>
       <div class="note note--ok" data-page-node-id="D1hUeA1IScgBVFmcVALDZT" style="">
         <strong data-page-node-id="Tiymg6lx3YPComz1LUIoVU">典型链路</strong>：inputChanged 边沿检测 → whoUsed 精确识别 → arrayFind 名单判断 → executeCommand 执行命令。
       </div>
@@ -652,106 +762,6 @@ ctx.<span class="f" data-page-node-id="gPNtErZgG3OyACMMKscavo">executeCommand</s
     </div>
   </article>
 
-  <article id="sec-newapi" class="content menu-top" data-page-node-id="A1b2C3d4E5f6G7h8I9j0K">
-    <div class="doc-wrap" data-page-node-id="A2b3C4d5E6f7G8h9I0j1L">
-      <header class="title one" data-page-node-id="A3b4C5d6E7f8G9h0I1j2M">新加 API</header>
-      <div class="spacer" data-page-node-id="A4b5C6d7E8f9G0h1I2j3N"></div>
-      <div class="title two" data-page-node-id="A5b6C7d8E9f0G1h2I3j4O">通信总线 · 第二窗口 · 窗口区域 · F3 · 编曲</div>
-      <p class="doc-p" data-page-node-id="A6b7C8d9E0f1G2h3I4j5P">这一节收录最近新增的、前面章节还没覆盖的 <code class="inl" data-page-node-id="A7b8C9d0E1f2G3h4I5j6Q">CodeContext</code> 方法。命令执行、记分板、数组、音频、红石等基础 API 见「进阶 API」与「execute 命令」两节。</p>
-
-      <h3 class="api-h" data-page-node-id="A8b9C0d1E2f3G4h5I6j7R">通信总线（方块间互发信号）<span class="tag tag--ok" data-page-node-id="A9b0C1d2E3f4G5h6I7j8S">已实现</span></h3>
-      <p class="doc-p" data-page-node-id="A0c1D2e3F4g5H6i7J8k9T">给同一名玩家的多个代码方块之间建立一条"频道"，一个方块往频道里塞值，另一个方块读出来。跨方块、跨 tick 持久，适合做多方块联动。</p>
-      <table class="api-table" data-page-node-id="A1c2D3e4F5g6H7i8J9k0U">
-        <thead data-page-node-id="A2c3D4e5F6g7H8i9J0k1V"><tr data-page-node-id="A3c4D5e6F7g8H9i0J1k2W"><th style="width:46%" data-page-node-id="A4c5D6e7F8g9H0i1J2k3X">方法</th><th data-page-node-id="A5c6D7e8F9g0H1i2J3k4Y">用途</th></tr></thead>
-        <tbody data-page-node-id="A6c7D8e9F0g1H2i3J4k5Z">
-          <tr data-page-node-id="A7c8D9e0F1g2H3i4J5k6A"><td data-page-node-id="A8c9D0e1F2g3H4i5J6k7B"><code data-page-node-id="A9c0D1e2F3g4H5i6J7k8C">void busSend(channel, value)</code></td><td data-page-node-id="A0d1E2f3G4h5I6j7K8l9D">往频道发一个整数值。</td></tr>
-          <tr data-page-node-id="A1d2E3f4G5h6I7j8K9l0E"><td data-page-node-id="A2d3E4f5G6h7I8j9K0l1F"><code data-page-node-id="A3d4E5f6G7h8I9j0K1l2G">int busReceive(channel)</code></td><td data-page-node-id="A4d5E6f7G8h9I0j1K2l3H">读频道里最新的整数值，没有则返回 0。</td></tr>
-          <tr data-page-node-id="A5d6E7f8G9h0I1j2K3l4I"><td data-page-node-id="A6d7E8f9G0h1I2j3K4l5J"><code data-page-node-id="A7d8E9f0G1h2I3j4K5l6K">void busSendString(channel, value)</code></td><td data-page-node-id="A8d9E0f1G2h3I4j5K6l7L">往频道发一个字符串值。</td></tr>
-          <tr data-page-node-id="A9d0E1f2G3h4I5j6K7l8M"><td data-page-node-id="A0e1F2g3H4i5J6k7L8l9N"><code data-page-node-id="A1e2F3g4H5i6J7k8L9l0O">String busReceiveString(channel)</code></td><td data-page-node-id="A2e3F4g5H6i7J8k9L0l1P">读频道里最新的字符串，没有则返回空串。</td></tr>
-        </tbody>
-      </table>
-      <div class="note" data-page-node-id="A3e4F5g6H7i8J9k0L1l2Q">
-        <strong data-page-node-id="A4e5F6g7H8i9J0k1L2l3R">用法：</strong>发射端方块 <code class="inl" data-page-node-id="A5e6F7g8H9i0J1k2L3l4S">busSend("alarm", 1)</code>，接收端方块 <code class="inl" data-page-node-id="A6e7F8g9H0i1J2k3L4l5T">if (busReceive("alarm") == 1)</code> 触发动作。频道名支持中文。
-      </div>
-
-      <h3 class="api-h" data-page-node-id="A7e8F9g0H1i2J3k4L5l6U">第二窗口（独立显示面板）<span class="tag tag--ok" data-page-node-id="A8e9F0g1H2i3J4k5L6l7V">已实现</span></h3>
-      <p class="doc-p" data-page-node-id="A9e0F1g2H3i4J5k6L7l8W">在游戏内弹出一个可独立控制的小窗口，用来显示文本、图片、视频，或作为第二输出面。单参版本作用于内置单例，多参版本可创建多个窗口。</p>
-      <table class="api-table" data-page-node-id="A0f1G2h3I4j5K6l7M8n9X">
-        <thead data-page-node-id="A1f2G3h4I5j6K7l8M9n0Y"><tr data-page-node-id="A2f3G4h5I6j7K8l9M0n1Z"><th style="width:46%" data-page-node-id="A3f4G5h6I7j8K9l0M1n2A">方法</th><th>用途</th></tr></thead>
-        <tbody data-page-node-id="A4f5G6h7I8j9K0l1M2n3B">
-          <tr data-page-node-id="A5f6G7h8I9j0K1l2M3n4C"><td data-page-node-id="A6f7G8h9I0j1K2l3M4n5D"><code data-page-node-id="A7f8G9h0I1j2K3l4M5n6E">void createSecondWindow(id, x, y, w, h)</code></td><td data-page-node-id="A8f9G0h1I2j3K4l5M6n7F">创建一个新窗口，指定初始位置与尺寸。</td></tr>
-          <tr data-page-node-id="A9f0G1h2I3j4K5l6M7n8G"><td data-page-node-id="A0g1H2i3J4k5L6m7N8o9H"><code data-page-node-id="A1g2H3i4J5k6L7m8N9o0I">void resizeSecondWindow(id, w, h)</code></td><td data-page-node-id="A2g3H4i5J6k7L8m9N0o1J">调整窗口尺寸。</td></tr>
-          <tr data-page-node-id="A3g4H5i6J7k8L9m0N1o2K"><td data-page-node-id="A4g5H6i7J8k9L0m1N2o3L"><code data-page-node-id="A5g6H7i8J9k0L1m2N3o4M">void moveSecondWindow(id, x, y)</code> / <code data-page-node-id="A6g7H8i9J0k1L2m3N4o5N">moveSecondWindowBy(id, dx, dy)</code></td><td data-page-node-id="A7g8H9i0J1k2L3m4N5o6O">移动窗口到坐标 / 相对移动。</td></tr>
-          <tr data-page-node-id="A8g9H0i1J2k3L4m5N6o7P"><td data-page-node-id="A9g0H1i2J3k4L5m6N7o8Q"><code data-page-node-id="A0h1I2j3K4l5M6n7O8qR">void toggleSecondWindowFullscreen(id)</code></td><td data-page-node-id="A1h2I3j4K5l6M7n8O9qS">切换窗口全屏/还原。</td></tr>
-          <tr data-page-node-id="A2h3I4j5K6l7M8n9O0qT"><td data-page-node-id="A3h4I5j6K7l8M9n0O1qU"><code data-page-node-id="A4h5I6j7K8l9M0n1O2qV">void setSecondWindowColor(id, color)</code></td><td data-page-node-id="A5h6I7j8K9l0M1n2O3qW">设置窗口背景色。</td></tr>
-          <tr data-page-node-id="A6h7I8j9K0l1M2n3O4qX"><td data-page-node-id="A7h8I9j0K1l2M3n4O5qY"><code data-page-node-id="A8h9I0j1K2l3M4n5O6qZ">void setSecondWindowText(id, text)</code> / <code data-page-node-id="A9h0I1j2K3l4M5n6O7qA">setSecondWindowTextEx(id, text, color)</code></td><td data-page-node-id="A0i1J2k3L4m5N6o7P8qB">设置窗口正文，Ex 版可指定文字颜色。</td></tr>
-          <tr data-page-node-id="A1i2J3k4L5m6N7o8P9qC"><td data-page-node-id="A2i3J4k5L6m7N8o9P0qD"><code data-page-node-id="A3i4J5k6L7m8N9o0P1qE">void setSecondWindowTextPos(id, x, y)</code></td><td data-page-node-id="A4i5J6k7L8m9N0o1P2qF">设置窗口内文字的显示位置。</td></tr>
-          <tr data-page-node-id="A5i6J7k8L9m0N1o2P3qG"><td data-page-node-id="A6i7J8k9L0m1N2o3P4qH"><code data-page-node-id="A7i8J9k0L1m2N3o4P5qI">void setSecondWindowTitle(id, title)</code></td><td data-page-node-id="A8i9J0k1L2m3N4o5P6qJ">设置窗口标题栏文字。</td></tr>
-          <tr data-page-node-id="A9i0J1k2L3m4N5o6P7qK"><td data-page-node-id="A0j1K2l3M4n5O6p7Q8rL"><code data-page-node-id="A1j2K3l4M5n6O7p8Q9rM">void setSecondWindowSource(id, source)</code> / <code data-page-node-id="A2j3K4l5M6n7O8p9Q0rN">setSecondWindowSource(id, source, frameInterval)</code></td><td data-page-node-id="A3j4K5l6M7n8O9p0Q1rO">设置窗口内容源（图片/视频路径），frameInterval 控制刷新帧间隔。</td></tr>
-          <tr data-page-node-id="A4j5K6l7M8n9O0p1Q2rP"><td data-page-node-id="A5j6K7l8M9n0O1p2Q3rQ"><code data-page-node-id="A6j7K8l9M0n1O2p3Q4rR">void closeSecondWindow(id)</code></td><td data-page-node-id="A7j8K9l0M1n2O3p4Q5rS">关闭并销毁窗口。</td></tr>
-          <tr data-page-node-id="A8j9K0l1M2n3O4p5Q6rT"><td data-page-node-id="A9j0K1l2M3n4O5p6Q7rU"><code data-page-node-id="A0k1L2m3N4o5P6q7R8rV">boolean hasSecondWindow(id)</code></td><td data-page-node-id="A1k2L3m4N5o6P7q8R9rW">窗口是否还存在。</td></tr>
-          <tr data-page-node-id="A2k3L4m5N6o7P8q9R0rX"><td data-page-node-id="A3k4L5m6N7o8P9q0R1rY"><code data-page-node-id="A4k5L6m7N8o9P0q1R2rZ">void clearSecondWindow(id)</code></td><td data-page-node-id="A5k6L7m8N9o0P1q2R3rA">清空窗口内容（不关闭）。</td></tr>
-          <tr data-page-node-id="A6k7L8m9N0o1P2q3R4rB"><td data-page-node-id="A7k8L9m0N1o2P3q4R5rC"><code data-page-node-id="A8k9L0m1N2o3P4q5R6rD">void scaleSecondWindow(id, scale)</code></td><td data-page-node-id="A9k0L1m2N3o4P5q6R7rE">缩放窗口。</td></tr>
-          <tr data-page-node-id="A0l1M2n3O4p5Q6r7S8rF"><td data-page-node-id="A1l2M3n4O5p6Q7r8S9rG"><code data-page-node-id="A2l3M4n5O6p7Q8r9S0rH">void setSecondWindowPresetEnabled(enabled)</code></td><td data-page-node-id="A3l4M5n6O7p8Q9r0S1rI">开关内置预设窗口的启用。</td></tr>
-        </tbody>
-      </table>
-      <div class="note" data-page-node-id="A4l5M6n7O8p9Q0r1S2rJ">
-        <strong data-page-node-id="A5l6M7n8O9p0Q1r2S3rK">单参便捷版：</strong><code class="inl" data-page-node-id="A6l7M8n9O0p1Q2r3S4rL">setSecondWindowText(text)</code>、<code class="inl" data-page-node-id="A7l8M9n0O1p2Q3r4S5rM">renderSecondWindow()</code>、<code class="inl" data-page-node-id="A8l9M0n1O2p3Q4r5S6rN">setSecondWindowSource(source)</code> 等不带 id 的重载，直接作用于内置单例窗口，写起来更省。
-      </div>
-
-      <h3 class="api-h" data-page-node-id="A9l0M1n2O3p4Q5r6S7rO">渲染与窗口抑制<span class="tag tag--ok" data-page-node-id="A0m1N2o3P4q5R6r7S8rP">已实现</span></h3>
-      <table class="api-table" data-page-node-id="A1m2N3o4P5q6R7r8S9rQ">
-        <thead data-page-node-id="A2m3N4o5P6q7R8r9S0rR"><tr data-page-node-id="A3m4N5o6P7q8R9r0S1rS"><th style="width:46%" data-page-node-id="A4m5N6o7P8q9R0r1S2rT">方法</th><th data-page-node-id="A5m6N7o8P9q0R1r2S3rU">用途</th></tr></thead>
-        <tbody data-page-node-id="A6m7N8o9P0q1R2r3S4rV">
-          <tr data-page-node-id="A7m8N9o0P1q2R3r4S5rW"><td data-page-node-id="A8m9N0o1P2q3R4r5S6rX"><code data-page-node-id="A9m0N1o2P3q4R5r6S7rY">void setSuppressMainRender(bool)</code> / <code data-page-node-id="A0n1O2p3Q4r5S6r7S8rZ">boolean isSuppressMainRender()</code></td><td data-page-node-id="A1n2O3p4Q5r6S7r8S9rA">开关主窗口渲染（关闭后不再绘制主界面）。</td></tr>
-          <tr data-page-node-id="A2n3O4p5Q6r7S8r9S0rB"><td data-page-node-id="A3n4O5p6Q7r8S9r0S1rC"><code data-page-node-id="A4n5O6p7Q8r9S0r1S2rD">void setSuppressWindow(id, bool)</code> / <code data-page-node-id="A5n6O7p8Q9r0S1r2S3rE">boolean isWindowSuppressed(id)</code></td><td data-page-node-id="A6n7O8p9Q0r1S2r3S4rF">开关指定窗口的渲染。</td></tr>
-          <tr data-page-node-id="A7n8O9p0Q1r2S3r4S5rG"><td data-page-node-id="A8n9O0p1Q2r3S4r5S6rH"><code data-page-node-id="A9n0O1p2Q3r4S5r6S7rI">void setF3MainSuppressed(bool)</code></td><td data-page-node-id="A0o1P2q3R4r5S6r7S8rJ">开关主界面 F3 调试信息的显示。</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="api-h" data-page-node-id="A1o2P3q4R5r6S7r8S9rK">窗口区域与特效<span class="tag tag--ok" data-page-node-id="A2o3P4q5R6r7S8r9S0rL">已实现</span></h3>
-      <p class="doc-p" data-page-node-id="A3o4P5q6R7r8S9r0S1rM">对窗口的显示区域做精细控制：裁剪、特效、屏幕映射、画面贴图等。</p>
-      <table class="api-table" data-page-node-id="A4o5P6q7R8r9S0r1S2rN">
-        <thead data-page-node-id="A5o6P7q8R9r0S1r2S3rO"><tr data-page-node-id="A6o7P8q9R0r1S2r3S4rP"><th style="width:46%" data-page-node-id="A7o8P9q0R1r2S3r4S5rQ">方法</th><th data-page-node-id="A8o9P0q1R2r3S4r5S6rR">用途</th></tr></thead>
-        <tbody data-page-node-id="A9o0P1q2R3r4S5r6S7rS">
-          <tr data-page-node-id="A0p1Q2r3R4r5S6r7S8rT"><td data-page-node-id="A1p2Q3r4R5r6S7r8S9rU"><code data-page-node-id="A2p3Q4r5R6r7S8r9S0rV">void setWindowRegion(id, x, y, w, h)</code></td><td data-page-node-id="A3p4Q5r6R7r8S9r0S1rW">设置窗口的显示区域（裁剪框）。</td></tr>
-          <tr data-page-node-id="A4p5Q6r7R8r9S0r1S2rX"><td data-page-node-id="A5p6Q7r8R9r0S1r2S3rY"><code data-page-node-id="A6p7Q8r9R0r1S2r3S4rZ">void setWindowRegionEffect(id, effect)</code> / <code data-page-node-id="A7p8Q9r0R1r2S3r4S5rA">setWindowRegionEffectDeg(id, deg)</code></td><td data-page-node-id="A8p9Q0r1R2r3S4r5S6rB">给显示区域加特效 / 用角度定义特效。</td></tr>
-          <tr data-page-node-id="A9p0Q1r2R3r4S5r6S7rC"><td data-page-node-id="A0q1R2r3S4r5S6r7S8rD"><code data-page-node-id="A1q2R3r4S5r6S7r8S9rE">void setWindowCustomScreen(id, screen)</code></td><td data-page-node-id="A2q3R4r5S6r7S8r9S0rF">把窗口映射到自定义屏幕。</td></tr>
-          <tr data-page-node-id="A3q4R5r6S7r8S9r0S1rG"><td data-page-node-id="A4q5R6r7S8r9S0r1S2rH"><code data-page-node-id="A5q6R7r8S9r0S1r2S3rI">void setWindowRegionWarp(id, warp)</code></td><td data-page-node-id="A6q7R8r9S0r1S2r3S4rJ">设置区域形变（warp）。</td></tr>
-          <tr data-page-node-id="A7q8R9r0S1r2S3r4S5rK"><td data-page-node-id="A8q9R0r1S2r3S4r5S6rL"><code data-page-node-id="A9q0R1r2S3r4S5r6S7rM">void setWindowTaskbarGroup(id, group)</code></td><td data-page-node-id="A0r1S2r3S4r5S6r7S8rN">把窗口归入某个任务栏分组。</td></tr>
-          <tr data-page-node-id="A1r2S3r4S5r6S7r8S9rO"><td data-page-node-id="A2r3S4r5S6r7S8r9S0rP"><code data-page-node-id="A3r4S5r6S7r8S9r0S1rQ">void setWindowRegionLasso(id, lasso)</code></td><td data-page-node-id="A3r4S5r6S7r8S9r0S1rQ">窗口区域的套索选择形态。</td></tr>
-          <tr data-page-node-id="A4r5S6r7S8r9S0r1S2rR"><td data-page-node-id="A5r6S7r8S9r0S1r2S3rS"><code data-page-node-id="A6r7S8r9S0r1S2r3S4rT">void setWindowPicture(id, path)</code></td><td data-page-node-id="A7r8S9r0S1r2S3r4S5rU">窗口贴一张图片。</td></tr>
-          <tr data-page-node-id="A8r9S0r1S2r3S4r5S6rV"><td data-page-node-id="A9r0S1r2S3r4S5r6S7rW"><code data-page-node-id="A0s1S2r3S4r5S6r7S8rX">void setWindowVideo(id, path)</code></td><td data-page-node-id="A1s2S3r4S5r6S7r8S9rY">窗口播放一段视频。</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="api-h" data-page-node-id="A2s3S4r5S6r7S8r9S0rZ">F3 文本与编曲<span class="tag tag--ok" data-page-node-id="A3s4S5r6S7r8S9r0S1rA">已实现</span></h3>
-      <table class="api-table" data-page-node-id="A4s5S6r7S8r9S0r1S2rB">
-        <thead data-page-node-id="A5s6S7r8S9r0S1r2S3rC"><tr data-page-node-id="A6s7S8r9S0r1S2r3S4rD"><th style="width:46%" data-page-node-id="A7s8S9r0S1r2S3r4S5rE">方法</th><th data-page-node-id="A8s9S0r1S2r3S4r5S6rF">用途</th></tr></thead>
-        <tbody data-page-node-id="A9s0S1r2S3r4S5r6S7rG">
-          <tr data-page-node-id="A0t1S2r3S4r5S6r7S8rH"><td data-page-node-id="A1t2S3r4S5r6S7r8S9rI"><code data-page-node-id="A2t3S4r5S6r7S8r9S0rJ">String getF3Text()</code></td><td data-page-node-id="A3t4S5r6S7r8S9r0S1rK">读取当前 F3 调试文本。</td></tr>
-          <tr data-page-node-id="A4t5S6r7S8r9S0r1S2rL"><td data-page-node-id="A5t6S7r8S9r0S1r2S3rM"><code data-page-node-id="A6t7S8r9S0r1S2r3S4rN">boolean hasF3Content()</code></td><td data-page-node-id="A7t8S9r0S1r2S3r4S5rO">F3 是否有内容。</td></tr>
-          <tr data-page-node-id="A8t9S0r1S2r3S4r5S6rP"><td data-page-node-id="A9t0S1r2S3r4S5r6S7rQ"><code data-page-node-id="A0u1S2r3S4r5S6r7S8rR">void playOrchestration(name)</code> / <code data-page-node-id="A1u2S3r4S5r6S7r8S9rS">stopOrchestration()</code></td><td data-page-node-id="A2u3S4r5S6r7S8r9S0rT">播放 / 停止一段编曲（音乐）。</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="api-h" data-page-node-id="A3u4S5r6S7r8S9r0S1rU">例：弹窗报警 + 总线联动</h3>
-      <pre class="code" data-page-node-id="A4u5S6r7S8r9S0r1S2rV"><code data-page-node-id="A5u6S7r8S9r0S1r2S3rW"><span class="c" data-page-node-id="A6u7S8r9S0r1S2r3S4rX">// 方块 A：检测到红石信号，往 "alarm" 频道发 1，并弹窗提示</span>
-<span class="k" data-page-node-id="A7u8S9r0S1r2S3r4S5rY">if</span> (ctx.<span class="f" data-page-node-id="A8u9S0r1S2r3S4r5S6rZ">readInput</span>(<span class="s" data-page-node-id="A9u0S1r2S3r4S5r6S7rA">0</span>) &gt; <span class="s" data-page-node-id="A0v1S2r3S4r5S6r7S8rB">0</span>) {
-    ctx.<span class="f" data-page-node-id="A1v2S3r4S5r6S7r8S9rC">busSend</span>(<span class="s" data-page-node-id="A2v3S4r5S6r7S8r9S0rD">"alarm"</span>, <span class="s" data-page-node-id="A3v4S5r6S7r8S9r0S1rE">1</span>);
-    ctx.<span class="f" data-page-node-id="A4v5S6r7S8r9S0r1S2rF">setSecondWindowText</span>(<span class="s" data-page-node-id="A5v6S7r8S9r0S1r2S3rG">"警报触发！"</span>);
-    ctx.<span class="f" data-page-node-id="A6v7S8r9S0r1S2r3S4rH">setSecondWindowTitle</span>(<span class="s" data-page-node-id="A7v8S9r0S1r2S3r4S5rI">"警报"</span>);
-}
-
-<span class="c" data-page-node-id="A8v9S0r1S2r3S4r5S6rJ">// 方块 B：读频道，触发动作</span>
-<span class="k" data-page-node-id="A9v0S1r2S3r4S5r6S7rK">if</span> (ctx.<span class="f" data-page-node-id="A0w1S2r3S4r5S6r7S8rL">busReceive</span>(<span class="s" data-page-node-id="A1w2S3r4S5r6S7r8S9rM">"alarm"</span>) == <span class="s" data-page-node-id="A2w3S4r5S6r7S8r9S0rN">1</span>) {
-    ctx.<span class="f" data-page-node-id="A3w4S5r6S7r8S9r0S1rO">executeCommand</span>(<span class="s" data-page-node-id="A4w5S6r7S8r9S0r1S2rP">"execute as @a run say 警报已触发！"</span>);
-}</code></pre>
-      <div class="note note--ok" data-page-node-id="A5w6S7r8S9r0S1r2S3rQ">
-        <strong data-page-node-id="A6w7S8r9S0r1S2r3S4rR">提示：</strong>第二窗口、窗口区域、编曲等属于高级功能，编辑器里对应积木在「命令」工作区的高级分类里，也可直接写 Java 调用。
-      </div>
-    </div>
-  </article>
 
   <article id="sec-cmdeditor" class="content menu-top dark" data-page-node-id="B1c2D3e4F5g6H7i8J9k0L">
     <div class="doc-wrap" data-page-node-id="B2c3D4e5F6g7H8i9J0k1M">
@@ -801,6 +811,7 @@ ctx.<span class="f" data-page-node-id="B5i6J7k8L9m0N1o2P3q4X">executeCommand</sp
     </div>
   </article>
 
+
   <!-- ============ 页脚 ============ -->
   <article id="sec-footer" class="content menu-top" data-page-node-id="TaSBHn6nnVYiNTMPeAZiKT">
     <div class="doc-wrap" style="text-align:center; padding-bottom:60px;" data-page-node-id="AffJR8VpwfeoIIFwxKlHFp">
@@ -839,6 +850,18 @@ ctx.<span class="f" data-page-node-id="B5i6J7k8L9m0N1o2P3q4X">executeCommand</sp
     });
     if (sections[0]) setCurrent(sections[0].id);
   })();
+  </script>
+
+  <script data-page-node-id="ctxmenu-embed">
+  // 框架右键菜单：被嵌入 iframe 时，拦截默认右键菜单并把坐标上报给父页面
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+    window.parent.postMessage({
+      type: 'SHOW_CUSTOM_CONTEXT_MENU',
+      x: e.clientX,
+      y: e.clientY
+    }, '*');
+  });
   </script>
 
 
